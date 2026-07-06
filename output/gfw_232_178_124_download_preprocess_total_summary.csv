@@ -1,0 +1,14 @@
+metric,value,unit
+required_unique_scenes,254.0,scenes
+total_size,880.614,GiB
+total_size_decimal,945.552,GB
+avg_size_per_scene,3.467,GiB/scene
+download_active_total,216.554,hours
+download_active_per_scene,51.155,minutes/scene
+preprocess_copy_throughput_benchmark,481.14,GiB/hour
+preprocess_validation_overhead,13.541,seconds_total
+preprocess_total_estimate,1.834,hours
+preprocess_per_scene_estimate,0.433,minutes/scene
+download_plus_preprocess_total,218.388,hours
+download_plus_preprocess_total,9.1,days
+download_plus_preprocess_per_scene,51.588,minutes/scene

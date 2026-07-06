@@ -1,0 +1,6 @@
+metric,value,unit
+required_unique_scenes,254.0,scenes
+avg_size_per_scene,3.467,GiB/scene
+throughput_estimate,4.066,GiB/hour
+active_download_time_per_scene,51.15,minutes/scene
+calendar_elapsed_time_per_scene,69.54,minutes/scene

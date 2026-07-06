@@ -1,0 +1,10 @@
+metric,value,unit
+patch_pairs_total,534.0,patch_pairs
+required_unique_scenes,254.0,scenes
+total_size_gib,880.614,GiB
+total_size_gb_decimal,945.552,GB
+avg_size_per_scene_gib,3.467,GiB/scene
+estimated_active_download_time,216.554,hours
+estimated_active_download_time,9.023,days
+calendar_elapsed_batch_time,294.397,hours
+calendar_elapsed_batch_time,12.267,days

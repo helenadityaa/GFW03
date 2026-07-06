@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sebaran Kapal Fishing GFW - Scene Terpadat</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body, #map { height: 100%; margin: 0; }
+    body { font-family: Arial, sans-serif; }
+    .info { background: rgba(255,255,255,.94); padding: 10px 12px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.18); max-width: 420px; line-height: 1.35; }
+    .info strong { display: block; margin-bottom: 4px; }
+    .popup-table { border-collapse: collapse; font-size: 12px; }
+    .popup-table th { text-align: left; color: #555; padding: 2px 8px 2px 0; white-space: nowrap; }
+    .popup-table td { padding: 2px 0; }
+    .legend { background: rgba(255,255,255,.94); padding: 8px 10px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.16); font-size: 12px; }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #2fb47c; border: 1px solid #17202a; margin-right: 5px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const data = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [138.97692615049112, -8.353035479110895]}, "properties": {"No": 1, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525955555.0", "Length_m": 21.12, "Presence_score": 0.9999, "Fishing_score": 0.4883, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.19873017429387, -8.284942511307353]}, "properties": {"No": 2, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525005371.0", "Length_m": 17.09, "Presence_score": 0.9949, "Fishing_score": 0.6741, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.18308930371447, -8.251690964105626]}, "properties": {"No": 3, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525800724.0", "Length_m": 20.98, "Presence_score": 0.9949, "Fishing_score": 0.6268, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.13070864836888, -8.235447758929782]}, "properties": {"No": 4, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525005447.0", "Length_m": 18.99, "Presence_score": 0.9738, "Fishing_score": 0.6258, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.1614258726602, -8.226096639880593]}, "properties": {"No": 5, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525201688.0", "Length_m": 19.55, "Presence_score": 0.9979, "Fishing_score": 0.6096, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.16109496478077, -8.219133588291221]}, "properties": {"No": 6, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525800888.0", "Length_m": 24.41, "Presence_score": 0.9788, "Fishing_score": 0.4932, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.1694515722783, -8.217453923971313]}, "properties": {"No": 7, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525005360.0", "Length_m": 19.31, "Presence_score": 0.9905, "Fishing_score": 0.588, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.14704959744182, -8.215898405077485]}, "properties": {"No": 8, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525201447.0", "Length_m": 35.04, "Presence_score": 0.9997, "Fishing_score": 0.2515, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [139.1309087796066, -8.192685649614868]}, "properties": {"No": 9, "Timestamp": "2026-03-04 09:11:24 UTC", "MMSI": "525800144.0", "Length_m": 17.25, "Presence_score": 0.9257, "Fishing_score": 0.4922, "Category": "fishing", "Scene": "S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB"}}]};
+const map = L.map('map').setView([-8.244043, 139.139932], 11);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+const bounds = [[-8.409157919434504, 138.89929474216015], [-8.136563209291259, 139.27636158262484]];
+map.fitBounds(bounds, { padding: [24, 24] });
+function color(score) {
+  if (score >= 0.65) return '#21918c';
+  if (score >= 0.55) return '#35b779';
+  if (score >= 0.45) return '#90d743';
+  return '#fde725';
+}
+function popupTable(props) {
+  const rows = Object.entries(props).map(([k, v]) => `<tr><th>${k}</th><td>${v ?? ''}</td></tr>`).join('');
+  return `<table class="popup-table">${rows}</table>`;
+}
+L.geoJSON(data, {
+  pointToLayer: function(feature, latlng) {
+    const score = feature.properties.Fishing_score ?? 0;
+    const length = feature.properties.Length_m ?? 20;
+    const radius = Math.max(6, Math.min(14, 5 + length / 5));
+    return L.circleMarker(latlng, {
+      radius,
+      color: '#17202a',
+      weight: 1,
+      fillColor: color(score),
+      fillOpacity: 0.9
+    });
+  },
+  onEachFeature: function(feature, layer) {
+    layer.bindPopup(popupTable(feature.properties));
+    layer.bindTooltip(String(feature.properties.No), { permanent: true, direction: 'center', className: 'point-label' });
+  }
+}).addTo(map);
+const info = L.control({position: 'topright'});
+info.onAdd = function() {
+  const div = L.DomUtil.create('div', 'info');
+  div.innerHTML = `<strong>Sebaran Titik Deteksi Kapal Fishing GFW</strong>
+    Scene terpadat fishing: S1A_IW_GRDH_1SDV_20260304T091115_20260304T091133_063475_07F9A3_C5EB<br>
+    Waktu: 2026-03-04 09:11:24 UTC<br>
+    Jumlah titik: 9<br>
+    Rata-rata posisi: -8.2440, 139.1399<br>
+    Sumber: output/GFW_SAR_EEZ_Indonesia_202602_202603_fishing.csv`;
+  return div;
+};
+info.addTo(map);
+const legend = L.control({position: 'bottomright'});
+legend.onAdd = function() {
+  const div = L.DomUtil.create('div', 'legend');
+  div.innerHTML = '<span class="dot"></span> Fishing detections<br>Ukuran titik mengikuti perkiraan panjang kapal';
+  return div;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>

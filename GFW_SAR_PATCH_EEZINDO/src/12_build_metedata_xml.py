@@ -19,16 +19,32 @@ def add_text(parent, name, value):
     return element
 
 
+def nonblank_count(df, column):
+    if column not in df.columns:
+        return 0
+    values = df[column].astype(str).str.strip()
+    return int(values.ne("").sum())
+
+
+def all_nonblank_count(df, columns):
+    missing = [column for column in columns if column not in df.columns]
+    if missing:
+        return 0
+    filled = df[columns].apply(lambda column: column.astype(str).str.strip().ne(""))
+    return int(filled.all(axis=1).sum())
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--metadata_csv",
         default="data/opensarship_like/metadata/dataset_metadata.csv",
     )
+    parser.add_argument("--ais_metadata_csv", default="")
     parser.add_argument("--output_xml", default="data/opensarship_like/XML/Metedata.xml")
     args = parser.parse_args()
 
-    df = pd.read_csv(args.metadata_csv)
+    df = pd.read_csv(args.metadata_csv, dtype=str).fillna("")
     success_df = df
     if "patch_status" in df.columns:
         success_df = df[df["patch_status"].astype(str).str.lower() == "success"].copy()
@@ -66,6 +82,34 @@ def main():
         "note",
         "Patch dibuat dari GFW SAR detections sebagai metadata lokasi kapal dan Sentinel-1 RTC sebagai sumber raster.",
     )
+
+    ais_path = Path(args.ais_metadata_csv) if args.ais_metadata_csv else None
+    if ais_path and ais_path.exists():
+        ais = pd.read_csv(ais_path, dtype=str).fillna("")
+        add_text(root, "ship_record_count", len(ais))
+        add_text(root, "ais_gfw_metadata_csv", str(ais_path))
+
+        identity = ET.SubElement(root, "identity_enrichment")
+        add_text(identity, "gfw_lookup_matched_count", int((ais.get("gfw_lookup_status", pd.Series(dtype=str)) == "matched").sum()))
+        add_text(identity, "imo_count", nonblank_count(ais, "IMO"))
+        add_text(identity, "gt_count", nonblank_count(ais, "GT"))
+        add_text(identity, "dwt_count", nonblank_count(ais, "DWT"))
+        add_text(identity, "vesselfinder_gt_count", int(ais.get("GT_source", pd.Series(dtype=str)).astype(str).str.contains("VesselFinder", regex=False).sum()))
+
+        head_tail = ET.SubElement(root, "head_tail")
+        add_text(head_tail, "complete_count", all_nonblank_count(ais, ["Head_x", "Head_y", "Tail_x", "Tail_y"]))
+        add_text(
+            head_tail,
+            "gfw_sar_exact_scene_position_match_count",
+            int((ais.get("gfw_sar_bearing_status", pd.Series(dtype=str)) == "exact_scene_position_match").sum()),
+        )
+
+        ship_categories = ET.SubElement(root, "ship_categories")
+        if "category" in ais.columns:
+            for category, count in ais["category"].value_counts(dropna=False).items():
+                item = ET.SubElement(ship_categories, "category")
+                item.set("name", text_value(category))
+                item.set("ship_record_count", str(int(count)))
 
     categories = ET.SubElement(root, "categories")
     if "category_name" in success_df.columns:

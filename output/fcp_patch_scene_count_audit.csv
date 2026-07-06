@@ -1,0 +1,9 @@
+dataset_variant,class,ship_patch_pairs,vv_vh_file_rows,unique_stac_item_id,unique_scene_id
+grafik_232_178_124,Fishing,232,464,108,108
+grafik_232_178_124,Cargo,178,356,106,106
+grafik_232_178_124,Passenger,124,248,124,124
+grafik_232_178_124,TOTAL_UNION,534,1068,254,254
+final_after_cargo_extra50,Fishing,232,464,108,108
+final_after_cargo_extra50,Cargo,228,456,142,142
+final_after_cargo_extra50,Passenger,124,248,124,124
+final_after_cargo_extra50,TOTAL_UNION,584,1168,257,257

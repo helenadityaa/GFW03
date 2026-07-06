@@ -1,0 +1,10 @@
+class,count,raw_csv_count,source
+Unmatched,14438,14438,CSV hasil filtering
+Other,8480,8480,CSV hasil filtering
+Cargo,4867,4867,CSV hasil filtering
+Noisy Vessel,479,479,CSV hasil filtering
+Fishing,232,215,CSV hasil filtering
+Passenger,124,525,CSV hasil filtering
+Seismic Vessel,62,62,CSV hasil filtering
+Bunker,37,37,CSV hasil filtering
+Carrier,24,24,CSV hasil filtering

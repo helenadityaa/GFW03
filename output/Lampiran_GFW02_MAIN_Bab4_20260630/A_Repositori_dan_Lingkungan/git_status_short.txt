@@ -1,0 +1,53 @@
+﻿ M GFW_SAR_PATCH_EEZINDO/src/06_crop_ship_chips.py
+ M GFW_SAR_PATCH_EEZINDO/src/09_make_patch_rgb.py
+ M GFW_SAR_PATCH_EEZINDO/src/10_build_dataset_metadata.py
+ M GFW_SAR_PATCH_EEZINDO/src/11_build_ship_xml.py
+ M GFW_SAR_PATCH_EEZINDO/src/12_build_metedata_xml.py
+?? GFW_SAR_PATCH_EEZINDO/src/13_build_full_fishing_64_dataset.py
+?? GFW_SAR_PATCH_EEZINDO/src/14_build_opensarship_style_metadata.py
+?? GFW_SAR_PATCH_EEZINDO/src/15_enrich_metadata_with_gfw_vessels.py
+?? GFW_SAR_PATCH_EEZINDO/src/16_fill_head_tail_from_sar_ais.py
+?? GFW_SAR_PATCH_EEZINDO/src/17_fill_additional_head_tail_from_vh_ais.py
+?? GFW_SAR_PATCH_EEZINDO/src/18_validate_fishing_head_tail_fused_wide_ais.py
+?? GFW_SAR_PATCH_EEZINDO/src/19_fill_head_tail_from_gfw_sar_bearing.py
+?? GFW_SAR_PATCH_EEZINDO/src/20_run_bunker_remaining_64_pipeline.py
+?? GFW_SAR_PATCH_EEZINDO/src/21_build_mixed_all_64_from_final.py
+?? GFW_SAR_PATCH_EEZINDO/src/22_merge_all64_with_bunker_remaining.py
+?? GFW_SAR_PATCH_EEZINDO/src/23_download_passenger_50.py
+?? GFW_SAR_PATCH_EEZINDO/src/24_run_passenger_130_64_from_local.py
+?? GFW_SAR_PATCH_EEZINDO/src/25_merge_passenger_124_into_all64.py
+?? GFW_SAR_PATCH_EEZINDO/src/26_complete_passenger_metadata_fields.py
+?? GFW_SAR_PATCH_EEZINDO/src/27_build_fishing_cargo_passenger_64_no_bunker.py
+?? GFW_SAR_PATCH_EEZINDO/src/28_merge_cargo_extra50_into_fcp64.py
+?? GFW_SAR_PATCH_EEZINDO/src/29_update_fcp64_ais_latlon_sog_cog.py
+?? GFW_SAR_PATCH_EEZINDO/src/30_retry_unresolved_ais_global_vessel_presence.py
+?? GFW_SAR_PATCH_EEZINDO/src/31_retry_unresolved_ais_alternate_gfw_candidates.py
+?? GFW_SAR_PATCH_EEZINDO/src/32_fill_true_champion_from_vesselfinder_current.py
+?? output/Lampiran_GFW02_MAIN_Bab4_20260630/
+?? output/fcp_patch_scene_count_audit.csv
+?? output/gfw_232_178_124_class_scene_size_summary.csv
+?? output/gfw_232_178_124_download_preprocess_scene_audit.csv
+?? output/gfw_232_178_124_download_preprocess_summary.csv
+?? output/gfw_232_178_124_download_preprocess_total_summary.csv
+?? output/gfw_232_178_124_download_requirement_summary.csv
+?? output/gfw_232_178_124_download_time_by_batch.csv
+?? output/gfw_232_178_124_per_scene_download_time_by_batch.csv
+?? output/gfw_232_178_124_per_scene_download_time_summary.csv
+?? output/gfw_232_178_124_preprocess_time_by_batch.csv
+?? output/gfw_232_178_124_required_scene_size_audit.csv
+?? output/gfw_232_178_124_required_scene_size_by_folder.csv
+?? output/gfw_csv_all_classes_vs_used_patch_counts.csv
+?? output/gfw_csv_all_classes_vs_used_patch_counts_model_aligned.csv
+?? output/gfw_csv_all_classes_vs_used_patch_counts_model_aligned_final.csv
+?? output/gfw_csv_all_classes_vs_used_patch_counts_model_aligned_revised.csv
+?? output/gfw_csv_counts_separate.csv
+?? output/gfw_csv_patch_counts_clean_no_notes.csv
+?? output/gfw_csv_patch_counts_clean_no_overlap.csv
+?? output/gfw_patch_counts_scene_counts_clean.csv
+?? output/gfw_patch_counts_scene_counts_clean_v2.csv
+?? output/gfw_patch_counts_scene_counts_separate.csv
+?? output/gfw_patch_counts_total_only_detail.csv
+?? output/gfw_patch_counts_total_patch_total_scene_only.csv
+?? output/scene_overlays/
+?? output/top_fishing_scene_gfw_points.csv
+?? output/top_fishing_scene_gfw_points.html

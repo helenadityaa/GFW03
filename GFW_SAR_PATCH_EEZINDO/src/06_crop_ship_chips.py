@@ -132,15 +132,52 @@ def build_base_name(category_name, center_x, center_y, used_names, output_patch_
 def merge_records_with_preprocess(records, preprocess):
     records = records.copy()
     preprocess = preprocess.copy()
-    records["source_row_index"] = records["source_row_index"].astype(str)
-    preprocess["source_row_index"] = preprocess["source_row_index"].astype(str)
 
-    merged = preprocess.merge(
-        records,
-        on="source_row_index",
-        how="left",
-        suffixes=("", "_record"),
-    )
+    def has_real_values(df, column):
+        if column not in df.columns:
+            return False
+        values = df[column].dropna().astype(str).str.strip().str.lower()
+        values = values[~values.isin(["", "nan", "none", "<na>"])]
+        return not values.empty
+
+    def add_merge_key(df, source_column, merge_column):
+        if source_column in ["lat", "lon"]:
+            df[merge_column] = pd.to_numeric(df[source_column], errors="coerce").round(8).astype(str)
+        else:
+            df[merge_column] = df[source_column].astype(str).str.strip()
+
+    temporary_keys = []
+    if has_real_values(records, "source_row_index") and has_real_values(preprocess, "source_row_index"):
+        merge_keys = ["source_row_index"]
+        records["source_row_index"] = records["source_row_index"].astype(str)
+        preprocess["source_row_index"] = preprocess["source_row_index"].astype(str)
+    else:
+        natural_keys = ["scene_id", "timestamp", "lat", "lon"]
+        missing_keys = [
+            key for key in natural_keys if key not in records.columns or key not in preprocess.columns
+        ]
+        if missing_keys:
+            merged = preprocess
+            merge_keys = []
+        else:
+            for key in natural_keys:
+                merge_column = f"__merge_{key}"
+                add_merge_key(records, key, merge_column)
+                add_merge_key(preprocess, key, merge_column)
+                temporary_keys.append(merge_column)
+            merge_keys = temporary_keys
+
+    if merge_keys:
+        records = records.drop_duplicates(subset=merge_keys)
+        preprocess = preprocess.drop_duplicates(subset=merge_keys)
+        merged = preprocess.merge(
+            records,
+            on=merge_keys,
+            how="left",
+            suffixes=("", "_record"),
+        )
+    else:
+        merged = preprocess.copy()
 
     for column in records.columns:
         duplicate = f"{column}_record"
@@ -150,6 +187,20 @@ def merge_records_with_preprocess(records, preprocess):
             else:
                 merged[column] = merged[column].where(merged[column].notna(), merged[duplicate])
             merged = merged.drop(columns=[duplicate])
+
+    if "category_name" not in merged.columns and "matched_category" in merged.columns:
+        merged["category_name"] = merged["matched_category"]
+    elif "category_name" in merged.columns and "matched_category" in merged.columns:
+        category = merged["category_name"].astype(str).str.strip()
+        missing_category = merged["category_name"].isna() | category.str.lower().isin(
+            ["", "nan", "none", "<na>", "unknown"]
+        )
+        merged.loc[missing_category, "category_name"] = merged.loc[
+            missing_category, "matched_category"
+        ]
+
+    if temporary_keys:
+        merged = merged.drop(columns=[key for key in temporary_keys if key in merged.columns])
 
     return merged
 

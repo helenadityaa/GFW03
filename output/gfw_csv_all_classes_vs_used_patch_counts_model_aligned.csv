@@ -1,0 +1,14 @@
+class,count,source,raw_csv_count
+Unmatched,14438,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,14438
+Other,8480,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,8480
+Cargo,4867,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,4867
+Passenger,124,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,525
+Noisy Vessel,479,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,479
+Fishing,232,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,215
+Gear,145,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,145
+Seismic Vessel,62,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,62
+Bunker,37,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,37
+Carrier,24,CSV hasil filtering - Fishing/Passenger diselaraskan ke patch model,24
+Fishing,232,Patch yang digunakan model,
+Cargo,178,Patch yang digunakan model,
+Passenger,124,Patch yang digunakan model,

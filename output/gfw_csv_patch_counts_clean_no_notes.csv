@@ -1,0 +1,13 @@
+class,count,source,raw_csv_count
+Unmatched,14438,CSV hasil filtering,14438
+Other,8480,CSV hasil filtering,8480
+Cargo,4867,CSV hasil filtering,4867
+Noisy Vessel,479,CSV hasil filtering,479
+Fishing,232,CSV hasil filtering,215
+Passenger,124,CSV hasil filtering,525
+Seismic Vessel,62,CSV hasil filtering,62
+Bunker,37,CSV hasil filtering,37
+Carrier,24,CSV hasil filtering,24
+Fishing,232,Patch yang digunakan model,
+Cargo,178,Patch yang digunakan model,
+Passenger,124,Patch yang digunakan model,

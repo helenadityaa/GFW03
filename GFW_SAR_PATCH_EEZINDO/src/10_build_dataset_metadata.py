@@ -47,21 +47,57 @@ def prepare_key_columns(df, keys):
     return df
 
 
+def has_real_values(df, column):
+    if column not in df.columns:
+        return False
+    values = df[column].dropna().astype(str).str.strip().str.lower()
+    values = values[~values.isin(["", "nan", "none", "<na>"])]
+    return not values.empty
+
+
+def choose_merge_keys(base, manifest, keys):
+    if any(key not in base.columns for key in keys):
+        return []
+    if any(key not in manifest.columns for key in keys):
+        return []
+    if keys == ["source_row_index"] and (
+        not has_real_values(base, "source_row_index")
+        or not has_real_values(manifest, "source_row_index")
+    ):
+        natural_keys = ["scene_id", "timestamp", "lat", "lon"]
+        if all(key in base.columns and key in manifest.columns for key in natural_keys):
+            return natural_keys
+        return []
+    return list(keys)
+
+
+def add_normalized_merge_keys(df, keys):
+    df = df.copy()
+    merge_keys = []
+    for key in keys:
+        merge_key = f"__merge_{key}"
+        if key in ["lat", "lon"]:
+            df[merge_key] = pd.to_numeric(df[key], errors="coerce").round(8).astype(str)
+        else:
+            df[merge_key] = df[key].astype(str).str.strip()
+        merge_keys.append(merge_key)
+    return df, merge_keys
+
+
 def merge_manifest(base, manifest, keys, prefix):
     if manifest.empty:
         return base
-    if any(key not in base.columns for key in keys):
-        return base
-    if any(key not in manifest.columns for key in keys):
+    keys = choose_merge_keys(base, manifest, keys)
+    if not keys:
         return base
 
-    base = prepare_key_columns(base, keys)
-    manifest = prepare_key_columns(manifest, keys)
+    base, merge_keys = add_normalized_merge_keys(base, keys)
+    manifest, _ = add_normalized_merge_keys(manifest, keys)
 
     rename_map = {}
-    selected_columns = list(keys)
+    selected_columns = list(merge_keys)
     for column in manifest.columns:
-        if column in keys:
+        if column in keys or column in merge_keys:
             continue
         if column in base.columns:
             renamed = f"{prefix}_{column}"
@@ -70,8 +106,11 @@ def merge_manifest(base, manifest, keys, prefix):
         else:
             selected_columns.append(column)
 
-    selected = manifest[selected_columns].rename(columns=rename_map)
-    return base.merge(selected, on=keys, how="left")
+    selected = manifest[selected_columns].drop_duplicates(subset=merge_keys).rename(
+        columns=rename_map
+    )
+    output = base.merge(selected, on=merge_keys, how="left")
+    return output.drop(columns=[key for key in merge_keys if key in output.columns])
 
 
 def merge_missing_record_columns(base, records):
